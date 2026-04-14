@@ -1,0 +1,55 @@
+<div class="container" *ngIf="!loading; else loader">
+
+  <mat-card class="task-card">
+
+    <mat-card-title>Task Details</mat-card-title>
+
+    <mat-divider></mat-divider>
+
+    <div class="detail-row">
+      <strong>Task ID:</strong> {{ task.taskId }}
+    </div>
+
+    <div class="detail-row">
+      <strong>Title:</strong> {{ task.title }}
+    </div>
+
+    <div class="detail-row">
+      <strong>Description:</strong> {{ task.description }}
+    </div>
+
+    <div class="detail-row">
+      <strong>Due Date:</strong> {{ task.dueDate | date:'medium' }}
+    </div>
+
+    <div class="detail-row">
+      <strong>Status:</strong> {{ task.status }}
+    </div>
+
+    <div class="detail-row">
+      <strong>Remarks:</strong> {{ task.remarks }}
+    </div>
+
+    <div class="detail-row">
+      <strong>Created By:</strong> {{ task.createdByName }}
+    </div>
+
+    <div class="detail-row">
+      <strong>Created On:</strong> {{ task.createdOn | date:'medium' }}
+    </div>
+
+    <div class="detail-row">
+      <strong>Last Updated:</strong> {{ task.lastUpdatedOn | date:'medium' }}
+    </div>
+
+    <button mat-raised-button color="primary" (click)="Back()">
+      Back
+    </button>
+
+  </mat-card>
+
+</div>
+
+<ng-template #loader>
+  <p>Loading task details...</p>
+</ng-template>

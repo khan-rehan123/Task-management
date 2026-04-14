@@ -1,0 +1,14 @@
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.task-card {
+  width: 500px;
+  padding: 20px;
+}
+
+.detail-row {
+  margin: 10px 0;
+}

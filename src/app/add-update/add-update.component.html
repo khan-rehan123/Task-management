@@ -1,0 +1,66 @@
+<div class="container mt-4">
+
+    <mat-card class="p-4 shadow-lg">
+
+ 
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h2>
+                {{ isEdit ? 'Update Task' : 'Add Task' }}
+            </h2>
+
+            <button mat-stroked-button color="primary" (click)="goBack()">
+                <mat-icon>arrow_back</mat-icon>
+                Back
+            </button>
+
+        </div>
+
+   
+        <form #taskForm="ngForm">
+
+   
+            <mat-form-field class="w-100">
+                <mat-label>Title</mat-label>
+                <input matInput [(ngModel)]="model.title" name="title" required>
+            </mat-form-field>
+
+         
+            <mat-form-field class="w-100">
+                <mat-label>Description</mat-label>
+                <textarea matInput [(ngModel)]="model.description" name="description"></textarea>
+            </mat-form-field>
+
+     
+            <mat-form-field class="w-100">
+                <mat-label>Due Date</mat-label>
+
+                <input matInput [matDatepicker]="picker" [(ngModel)]="model.dueDate" name="dueDate">
+
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+      
+            <mat-form-field class="w-100">
+                <mat-label>Remarks</mat-label>
+                <input matInput [(ngModel)]="model.remarks" name="remarks">
+            </mat-form-field>
+            <mat-form-field class="w-100">
+                <mat-label>Created</mat-label>
+                <input matInput [(ngModel)]="model.createdByName" name="createdByName">
+            </mat-form-field>
+
+  
+            <div class="text-end">
+
+                <button mat-raised-button color="primary" (click)="saveTask()">
+                    {{ isEdit ? 'Update' : 'Save' }}
+                </button>
+
+            </div>
+
+        </form>
+
+    </mat-card>
+
+</div>

@@ -1,0 +1,105 @@
+<div class="container mt-4">
+
+
+    <mat-card class="p-3 shadow-lg">
+
+  
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <mat-card-title class="text">
+                Task Management
+            </mat-card-title>
+
+        
+            <div mat-raised-button class="d-flex align-items-center gap-1 " style="cursor: pointer;" (click)="AddUpdate()">
+                <mat-icon>add</mat-icon>
+                Add Task
+            </div>
+
+        </div>
+
+  
+        <div class="table-responsive">
+
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z2 w-100 custom-table">
+
+           
+                <ng-container matColumnDef="taskId">
+                    <th mat-header-cell *matHeaderCellDef> ID </th>
+                    <td mat-cell *matCellDef="let element">{{element.taskId}}</td>
+                </ng-container>
+
+              
+                <ng-container matColumnDef="title">
+                    <th mat-header-cell *matHeaderCellDef> Title </th>
+                    <td mat-cell *matCellDef="let element">{{element.title}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="description">
+                    <th mat-header-cell *matHeaderCellDef> Description </th>
+                    <td mat-cell *matCellDef="let element">{{element.description}}</td>
+                </ng-container>
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef> Status </th>
+
+                    <td mat-cell *matCellDef="let element">
+                        <span class="status-badge" [ngClass]="{
+        'pending': element.status === 1,
+        'in-progress': element.status === 2,
+        'completed': element.status === 3
+      }">
+
+                            {{
+                            element.status === 1 ? 'Pending' :
+                            element.status === 2 ? 'In Progress' :
+                            element.status === 3 ? 'Completed' : 'Unknown'
+                            }}
+
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="remarks">
+                    <th mat-header-cell *matHeaderCellDef> Remarks </th>
+                    <td mat-cell *matCellDef="let element">{{element.remarks}}</td>
+                </ng-container>
+
+
+                <ng-container matColumnDef="createdByName">
+                    <th mat-header-cell *matHeaderCellDef> Created By </th>
+                    <td mat-cell *matCellDef="let element">{{element.createdByName}}</td>
+                </ng-container>
+
+
+                <ng-container matColumnDef="action">
+                    <th mat-header-cell *matHeaderCellDef> Action </th>
+
+                    <td mat-cell *matCellDef="let element" class="action-icons">
+
+
+                        <div mat-icon-button  (click)="editTask(element)">
+                            <mat-icon>edit</mat-icon>
+                        </div>
+
+
+                        <div mat-icon-button  (click)="deleteTask(element.taskId)">
+                            <mat-icon>delete</mat-icon>
+                        </div>
+                        <div mat-icon-button (click)="details(element.taskId)">
+                           <mat-icon>visibility</mat-icon>
+                        </div>
+
+                    </td>
+                </ng-container>
+
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+            </table>
+
+        </div>
+
+    </mat-card>
+
+</div>
